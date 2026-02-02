@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>网络效率工具配置手册</title>
     <style>
+        /* 基础页面设置 */
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
             overflow: hidden; 
-            background-color: #525659; 
+            background-color: #525659; /* 匹配 PDF 阅读器背景色 */
         }
         .container {
             width: 100%;
@@ -19,40 +20,32 @@
             flex-direction: column;
             position: relative;
         }
+        /* 顶部温馨声明栏 */
         .header {
             background-color: #333;
             color: #fff;
-            padding: 10px;
+            padding: 10px 15px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
             z-index: 10;
+            letter-spacing: 0.5px;
         }
+        /* PDF 容器设置：去除冗余边距 */
         iframe {
             flex: 1; 
             border: none;
             width: 100%;
             height: 100%;
         }
-        .watermark-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none; 
-            z-index: 99;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0.15; 
-            overflow: hidden;
+        /* 备用提示文字样式 */
+        .fallback-text {
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
         }
-        .watermark-text {
-            font-size: 6vw; 
-            color: red;
-            transform: rotate(-30deg);
-            font-weight: bold;
-            white-space: nowrap;
+        .fallback-text a {
+            color: #007bff;
+            text-decoration: none;
         }
     </style>
 </head>
@@ -60,16 +53,15 @@
 
 <div class="container">
     <div class="header">
-        ⚠️ 声明：本页面内容仅供学习交流，严禁用于违法用途。阅后请于24小时内关闭。
+        ⚠️ 声明：本页面内容仅供学习交流使用，严禁用于违法用途。阅后请于 24 小时内关闭。
     </div>
 
-    <iframe src="./manual-msoho.pdf#toolbar=0">
-        <p>您的浏览器不支持在线预览 PDF，请 <a href="./manual-msoho.pdf">点击此处下载查看</a></p>
+    <iframe src="./manual-msoho.pdf#toolbar=0" allow="autoplay">
+        <div class="fallback-text">
+            <p>您的浏览器暂不支持在线预览 PDF</p>
+            <p><a href="./manual-msoho.pdf">👉 点击此处直接下载手册查看</a></p>
+        </div>
     </iframe>
-
-    <div class="watermark-layer">
-        <div class="watermark-text">仅供内部学习交流</div>
-    </div>
 </div>
 
 </body>
